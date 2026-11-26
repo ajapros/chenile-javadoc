@@ -1,0 +1,1 @@
+/opt/hostedtoolcache/Java_Adopt_jdk/25.0.5-100000002.0.LTS/x64/bin/javadoc -J-Duser.language= -J-Duser.country= @options @packages
