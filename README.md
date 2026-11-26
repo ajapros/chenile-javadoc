@@ -8,8 +8,10 @@ against that published framework version. It uses the current documentation
 configuration without changing the development POM. Development branch pushes do
 not publish Javadocs.
 
-API sources are downloaded from Maven Central. Hence, it is vital to deploy the latest code to Maven central
-(by executing "make deploy" in every chenile repo that has changed) before the pom is changed.
+API sources are downloaded from Maven Central. Publish documentation only after
+all artifacts for the selected release are available there. The working parent
+version can advance independently; `prepare-release.py` writes its release POM
+under `target/release-project` and leaves the working POM untouched.
 
 ## About Chenile
 
