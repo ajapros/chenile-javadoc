@@ -12,6 +12,14 @@
         <version>2.1.36</version>
     </parent>
     <dependencies>
+        <dependency>
+            <groupId>org.chenile</groupId>
+            <artifactId>chenile-scheduler-db</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.chenile</groupId>
+            <artifactId>chenile-trigger</artifactId>
+        </dependency>
 
 			<dependency>
 				<groupId>org.chenile</groupId>
@@ -278,19 +286,7 @@
 			</dependency>
 			<dependency>
 				<groupId>org.chenile.orchestrator.process</groupId>
-				<artifactId>trigger-api</artifactId>
-			</dependency>
-			<dependency>
-				<groupId>org.chenile.orchestrator.process</groupId>
 				<artifactId>trigger-service</artifactId>
-			</dependency>
-			<dependency>
-				<groupId>org.chenile.orchestrator.process</groupId>
-				<artifactId>crontab-api</artifactId>
-			</dependency>
-			<dependency>
-				<groupId>org.chenile.orchestrator.process</groupId>
-				<artifactId>crontab-service</artifactId>
 			</dependency>
 			<dependency>
 				<groupId>org.chenile.orchestrator.process</groupId>
@@ -387,8 +383,8 @@
 							</packages>
 						</group>
 						<group>
-							<title>Trigger and Crontab</title>
-							<packages>org.chenile.trigger*:org.chenile.configuration.trigger*:org.chenile.configuration.crontab*</packages>
+							<title>Triggers and Schedules</title>
+							<packages>org.chenile.trigger*:org.chenile.configuration.trigger*:org.chenile.scheduler*</packages>
 						</group>
 						<group>
 							<title>Process Management</title>
