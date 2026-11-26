@@ -2,9 +2,14 @@ name: Deploy Javadoc
 
 on:
   push:
-    branches:
-      - master
-      - main
+    tags:
+      - '2.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released Chenile tag to publish
+        required: true
+        default: '2.1.36'
 
 jobs:
   publish:
@@ -12,13 +17,21 @@ jobs:
     permissions:
       contents: write  # if you have a protection rule on your repository, you'll need to give write permission to the workflow.
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepare released framework version
+        env:
+          JAVADOC_VERSION: ${{ inputs.version || github.ref_name }}
+        run: python3 prepare-release.py "$JAVADOC_VERSION"
       - name: Deploy JavaDoc 🚀
         uses: MathieuSoysal/Javadoc-publisher.yml@v2.5.0
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          without-checkout: 'true'
           javadoc-branch: javadoc
           java-version: 25
           target-folder: .
           project: maven
-          custom-command: mvn clean javadoc:aggregate
-          javadoc-source-folder: target/reports/apidocs
+          custom-command: mvn -B -ntp -f target/release-project/pom.xml javadoc:aggregate && test -s target/release-project/target/reports/apidocs/index.html
+          javadoc-source-folder: target/release-project/target/reports/apidocs

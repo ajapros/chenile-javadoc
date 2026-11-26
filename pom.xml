@@ -12,6 +12,16 @@
         <version>2.1.36</version>
     </parent>
     <dependencies>
+        <!-- Aggregated sources need dependencies that are optional/provided in their libraries. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.maven.plugin-tools</groupId>
+            <artifactId>maven-plugin-annotations</artifactId>
+            <version>3.6.0</version>
+        </dependency>
         <dependency>
             <groupId>org.chenile</groupId>
             <artifactId>chenile-scheduler-db</artifactId>
@@ -319,7 +329,7 @@
 					<additionalOptions>
 						<additionalOption>-Xdoclint:none</additionalOption>
 					</additionalOptions>
-					<failOnError>false</failOnError>
+					<failOnError>true</failOnError>
 					<stylesheetfile>site-resources/styles-new.css</stylesheetfile>
 					<top>
 						<![CDATA[<h2><a href='https://chenile.org'>Chenile Framework Javadocs</a></h2>]]>
@@ -408,7 +418,7 @@
 						</group>
 						<group>
 							<title>Utilities and Runtime</title>
-							<packages>org.chenile.utils*:org.chenile.cache*:org.chenile.filewatch*:org.chenile.scheduler*:org.chenile.configuration.utils:org.chenile.configuration.filewatch:org.chenile.configuration.scheduler:org.chenile.configuration.cache</packages>
+							<packages>org.chenile.utils*:org.chenile.cache*:org.chenile.filewatch*:org.chenile.configuration.utils:org.chenile.configuration.filewatch:org.chenile.configuration.scheduler:org.chenile.configuration.cache</packages>
 						</group>
 						<group>
 							<title>Configuration</title>

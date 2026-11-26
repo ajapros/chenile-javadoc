@@ -1,10 +1,14 @@
 # chenile-javadoc
 This contains the pom to build a unified Javadoc for Chenile. 
-This needs to be merely updated to point to the latest version of Chenile parent. Upon committing the file 
-and pushing it to "origin main", the javadoc.chenile.org site will automatically be updated using a Github
-workflow.
+The working POM follows the next development version of Chenile. Publish the released
+API docs by running the `Deploy Javadoc` workflow with a released tag, for example
+`gh workflow run deploy-javadoc.yml -f version=2.1.36`. Pushing a `2.*` release tag
+also publishes that tag. The workflow verifies the release tag and prepares a temporary aggregation POM
+against that published framework version. It uses the current documentation
+configuration without changing the development POM. Development branch pushes do
+not publish Javadocs.
 
-Latest code is grabbed from Maven Central. Hence, it is vital to deploy the latest code to Maven central
+API sources are downloaded from Maven Central. Hence, it is vital to deploy the latest code to Maven central
 (by executing "make deploy" in every chenile repo that has changed) before the pom is changed.
 
 ## About Chenile
