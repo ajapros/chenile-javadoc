@@ -330,12 +330,17 @@
 						<additionalOption>-Xdoclint:none</additionalOption>
 					</additionalOptions>
 					<failOnError>true</failOnError>
-					<stylesheetfile>site-resources/styles-new.css</stylesheetfile>
+					<!-- Keep the JDK's own stylesheet (it owns the page layout, which changes between JDK
+					     releases) and add the chenile.org theme on top. Stylesheets are read from javadocDirectory. -->
+					<javadocDirectory>${project.basedir}/site-resources</javadocDirectory>
+					<addStylesheets>
+						<addStylesheet>chenile-javadoc.css</addStylesheet>
+					</addStylesheets>
 					<top>
-						<![CDATA[<h2><a href='https://chenile.org'>Chenile Framework Javadocs</a></h2>]]>
+						<![CDATA[<div class="chenile-brand"><div class="chenile-brand-inner"><a class="chenile-home" href="https://chenile.org"><img src="https://chenile.org/assets/img/chenile-mark.png" alt="">CHENILE</a><span class="chenile-tag">API reference</span><span class="chenile-links"><a href="https://chenile.org/how-it-works/">How it works</a><a href="https://chenile.org/developer-docs/">Docs</a><a href="https://chenile.org/release-notes/">Release notes</a><a href="https://github.com/ajapros">GitHub</a></span></div></div>]]>
 					</top>
 					<bottom>
-						<![CDATA[Generated from Source. <a href="https://chenile.org">Chenile<a>]]>
+						<![CDATA[Generated from source. <a href="https://chenile.org">chenile.org</a>]]>
 					</bottom>
 					<includeDependencySources>true</includeDependencySources>
 
