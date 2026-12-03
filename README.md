@@ -2,7 +2,7 @@
 This contains the pom to build a unified Javadoc for Chenile. 
 The working POM follows the next development version of Chenile. Publish the released
 API docs by running the `Deploy Javadoc` workflow with a released tag, for example
-`gh workflow run deploy-javadoc.yml -f version=2.1.36`. Pushing a `2.*` release tag
+`gh workflow run deploy-javadoc.yml -f version=2.1.37`. Pushing a `2.*` release tag
 also publishes that tag. The workflow verifies the release tag and prepares a temporary aggregation POM
 against that published framework version. It uses the current documentation
 configuration without changing the development POM. Development branch pushes do
