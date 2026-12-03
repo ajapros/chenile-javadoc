@@ -24,6 +24,7 @@ org.chenile.cloudedgeswitch
 org.chenile.cloudedgeswitch.interceptor
 org.chenile.cloudedgeswitch.interceptor.errorcodes
 org.chenile.config.plugin
+org.chenile.configuration
 org.chenile.configuration.admin
 org.chenile.configuration.cache
 org.chenile.configuration.cloudedgeswitch
@@ -61,6 +62,8 @@ org.chenile.core.init
 org.chenile.core.interceptors
 org.chenile.core.interceptors.interpolations
 org.chenile.core.model
+org.chenile.core.polymorph
+org.chenile.core.schema
 org.chenile.core.service
 org.chenile.core.tenant
 org.chenile.core.transform
@@ -80,6 +83,7 @@ org.chenile.http.annotation
 org.chenile.http.handler
 org.chenile.http.init
 org.chenile.http.init.od
+org.chenile.http.openapi
 org.chenile.jpautils.entity
 org.chenile.mcp.constants
 org.chenile.mcp.errorcodes
@@ -169,6 +173,7 @@ org.chenile.query.service.catalog
 org.chenile.query.service.error
 org.chenile.query.service.impl
 org.chenile.query.service.interceptor
+org.chenile.query.service.polymorph.impl
 org.chenile.scheduler
 org.chenile.scheduler.db
 org.chenile.scheduler.errorcodes
@@ -239,7 +244,6 @@ org.chenile.workflow.model
 org.chenile.workflow.param
 org.chenile.workflow.puml
 org.chenile.workflow.service.activities
-org.chenile.workflow.service.config
 org.chenile.workflow.service.impl
 org.chenile.workflow.service.stmcmds
 org.chenile.workflow.service.stmcmds.dto
